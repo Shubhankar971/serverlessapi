@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "nodemailer": "^7.0.9",
+    "serverless-offline": "^14.4.0"
+  }
+}

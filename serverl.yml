@@ -1,0 +1,24 @@
+service: email-api
+
+frameworkVersion: '3'
+
+provider:
+  name: aws
+  runtime: nodejs18.x
+  region: ap-south-1
+  environment:
+    SMTP_HOST: smtp.yourprovider.com
+    SMTP_PORT: 587
+    SMTP_USER: your_email@example.com
+    SMTP_PASS: your_password
+
+plugins:
+  - serverless-offline
+
+functions:
+  sendEmail:
+    handler: handler.sendEmail
+    events:
+      - httpApi:
+          path: /send-email
+          method: post
